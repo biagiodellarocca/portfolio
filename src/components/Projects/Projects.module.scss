@@ -1,0 +1,9 @@
+@use '@/styles/variables.scss' as *;
+
+.projects {
+   display: grid;
+   grid-template-columns: calc(25% - (90px / 4)) calc(25% - (90px / 4)) calc(25% - (90px / 4)) calc(25% - (90px / 4));
+   gap: 30px;
+   height: 100vh;
+   padding: 30px;
+}

@@ -1,0 +1,117 @@
+@use "@/styles/variables.scss" as *;
+
+.card {
+   cursor:
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='30' fill='%230C0C0C'/%3E%3Cpath d='M30 20C20.4545 20 15 30.5 15 30.5C15 30.5 20.4545 41 30 41C39.5454 41 45 30.5 45 30.5C45 30.5 39.5454 20 30 20Z' fill='%230C0C0C' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M30 35C32.4854 35 34.5 32.9854 34.5 30.5C34.5 28.0146 32.4854 26 30 26C27.5146 26 25.5 28.0146 25.5 30.5C25.5 32.9854 27.5146 35 30 35Z' fill='%230C0C0C' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A")
+         30 30,
+      grabbing !important;
+
+   &.active {
+      .cardBackground {
+         opacity: 0;
+         transform: scale(1.1);
+         filter: blur(5px);
+      }
+      .cardContent {
+         opacity: 1;
+         pointer-events: visible;
+
+         h2 {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.1s;
+         }
+         p {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.15s;
+         }
+         .tools {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.35s;
+         }
+      }
+   }
+}
+.cardWrapper {
+   padding: $spacer;
+   position: relative;
+   overflow: hidden;
+
+   &.vertical {
+      aspect-ratio: 2/3;
+   }
+   &.horizontal {
+      aspect-ratio: 3/2;
+   }
+   &.square {
+      aspect-ratio: 1/1;
+   }
+}
+.cardBackground {
+   position: absolute;
+   top: 0;
+   left: 0;
+   width: 100%;
+   height: 100%;
+   z-index: -1;
+   transition: all 0.6s $cubic;
+
+   img,
+   video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+   }
+}
+.cardContent {
+   display: flex;
+   flex-direction: column;
+   justify-content: space-between;
+   height: 100%;
+   pointer-events: none;
+   transition: all 0.6s $cubic;
+   cursor:
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='30' fill='white'/%3E%3Cpath d='M23.3426 23.6668C23.3426 22.951 23.923 22.3708 24.6387 22.3706L36.3062 22.3706C37.0221 22.3707 37.6023 22.9509 37.6024 23.6668V35.3343C37.6022 36.05 37.022 36.6304 36.3062 36.6305C35.5904 36.6305 35.0103 36.05 35.01 35.3343V26.7963L21.6668 40.1395L19.8335 38.3062L33.1768 24.963L24.6387 24.963C23.923 24.9628 23.3426 24.3826 23.3426 23.6668Z' fill='black'/%3E%3C/svg%3E%0A")
+         30 30,
+      grabbing !important;
+
+   h2 {
+      font-size: 22px;
+      line-height: 26px;
+      margin: 0 0 10px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      opacity: 0;
+      transform: translateY(-15px);
+      transition: all 0.6s $cubic;
+      pointer-events: none;
+   }
+   p {
+      opacity: 0;
+      transform: translateY(-15px);
+      transition: all 0.6s $cubic;
+      pointer-events: none;
+   }
+}
+.tools {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 6px;
+   margin: 0;
+   opacity: 0;
+   transform: translateY(15px);
+   transition: all 0.6s $cubic;
+   pointer-events: none;
+
+   li {
+      padding: 4px 8px;
+      background-color: $white;
+      color: $black;
+      border-radius: 2px;
+      font-size: 10px;
+      line-height: 10px;
+   }
+}
