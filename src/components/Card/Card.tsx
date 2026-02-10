@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import styles from "./Card.module.scss";
-import type { ProjectProps } from '../../types/projects';
+import styles from "./Card.module.scss"
+import type { ProjectProps } from '../../types/projects'
 
 type CardProps = ProjectProps
 

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import styles from './Header.module.scss'
 // Icons
 import iconCV from '../../assets/icons/cv.svg'
@@ -31,9 +32,9 @@ function Header() {
             </ul>
          </div>
          <div className={styles.headerBack}>
-            <a href="" title="Back">
+            <Link to="/" title="Back">
                <span>Back</span>
-            </a>
+            </Link>
          </div>
       </header>
    )

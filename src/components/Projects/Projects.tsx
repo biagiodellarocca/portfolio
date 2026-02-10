@@ -1,6 +1,6 @@
-import styles from "./Projects.module.scss";
-import { legacyProjects } from "../../data/legacy-projects";
-import Card from "../Card/Card";
+import styles from "./Projects.module.scss"
+import { legacyProjects } from "../../data/legacy-projects"
+import Card from "../Card/Card"
 
 function Projects() {
    return (
@@ -21,4 +21,4 @@ function Projects() {
    );
 }
 
-export default Projects
+export default Projects;
